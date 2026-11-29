@@ -500,11 +500,7 @@ class Tools
                     }
                     $response = $this->callController(app(UserController::class), 'store', $args, $user);
                     return $this->fromResponse($response, 'Conta criada', function ($j) {
-                        $msg = 'Conta de ' . ($j['user']['name'] ?? 'utilizador') . ' criada com sucesso.';
-                        if (!empty($j['temporary_password'])) {
-                            $msg .= ' Senha temporária: ' . $j['temporary_password'] . '.';
-                        }
-                        return $msg;
+                        return 'Conta de ' . ($j['user']['name'] ?? 'utilizador') . ' criada com sucesso. A senha temporária foi enviada por e-mail.';
                     });
 
                 case 'set_store_status':

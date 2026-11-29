@@ -79,24 +79,18 @@ class UserController extends Controller
             'status' => $status,
         ]);
 
-        // Tenta enviar a senha por e-mail. Se falhar, o chefe recebe a senha na resposta.
-        $emailEnviado = true;
+        // A senha temporária vai apenas no e-mail do utilizador; nunca volta na resposta da API.
         try {
             Mail::to($user->email)->send(new WelcomePasswordMail($user->name, $plainPassword));
+            $message = 'Utilizador criado com sucesso! A senha temporária foi enviada para o e-mail.';
         } catch (\Throwable $e) {
-            $emailEnviado = false;
             Log::warning('Falha ao enviar senha temporária: ' . $e->getMessage());
+            $message = 'Utilizador criado, mas não foi possível enviar o e-mail com a senha temporária.';
         }
-
-        $message = 'Utilizador criado com sucesso!';
-        $message .= $emailEnviado
-            ? ' A senha foi enviada para o e-mail.'
-            : ' Não foi possível enviar o e-mail; entregue a senha temporária ao colaborador.';
 
         return response()->json([
             'message' => $message,
             'user' => $user,
-            'temporary_password' => $plainPassword,
         ], 201);
     }
 

@@ -62,10 +62,7 @@ export default function AdminPanel() {
                 message = res.data.message || 'Utilizador atualizado com sucesso!';
             } else {
                 const res = await api.post('/users', formData);
-                const senha = res.data.temporary_password
-                    ? `\n\nSenha temporária: ${res.data.temporary_password}`
-                    : '';
-                message = (res.data.message || 'Utilizador criado com sucesso!') + senha;
+                message = res.data.message || 'Utilizador criado com sucesso!';
             }
             resetForm();
             fetchUsers();

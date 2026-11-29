@@ -37,7 +37,7 @@ class Handbook
                     . "- Nível de acesso (access_level): 'basico' ou 'completo'. É o que define permissões no sistema.\n\n"
                     . "Nível basico: pode criar/editar/excluir pedidos, consultar histórico, consultar produtos e estoque (somente leitura). Não pode criar produtos, repor estoque, abrir/fechar o negócio nem gerenciar usuários.\n"
                     . "Nível completo: acesso total a todos os módulos e ações, incluindo criar produtos, repor estoque, abrir/fechar o negócio e gerenciar usuários.\n"
-                    . "Contas novas recebem uma senha temporária de 8 caracteres gerada pelo sistema, enviada por e-mail e também devolvida ao chefe no alerta após o cadastro.",
+                    . "Contas novas recebem uma senha temporária de 8 caracteres gerada pelo sistema, enviada apenas por e-mail ao próprio utilizador; a senha não é exibida na tela nem devolvida na resposta da API.",
             ],
             'pedidos' => [
                 'title' => 'Gestão de Pedidos — como criar e gerenciar pedidos',
@@ -96,7 +96,7 @@ class Handbook
                 'title' => 'Usuários — como criar uma conta',
                 'keywords' => ['usuario', 'usuário', 'conta', 'criar conta', 'cadastrar usuario', 'cadastrar conta', 'adicionar usuario', 'novo usuario', 'editar usuario', 'excluir usuario', 'admin', 'gestão de usuarios'],
                 'content' => "A tela 'Usuários' só aparece para nível completo. Lista Nome, E-mail, Cargo, Nível de Acesso e Status, com busca, filtros por nível (Todos, Básico, Completo) e por status (Ativo/Inativo).\n\n"
-                    . "Para criar uma conta: clique em '+' e informe Nome completo, E-mail, Cargo (atendente ou chefe), Nível de acesso (basico ou completo) e Status (Ativo/Inativo). Clique em 'Cadastrar usuário'. O sistema gera uma senha temporária, envia por e-mail e mostra a senha no alerta para você entregar ao colaborador.\n"
+                    . "Para criar uma conta: clique em '+' e informe Nome completo, E-mail, Cargo (atendente ou chefe), Nível de acesso (basico ou completo) e Status (Ativo/Inativo). Clique em 'Cadastrar usuário'. O sistema gera uma senha temporária e a envia somente por e-mail ao novo utilizador; a senha não aparece na tela.\n"
                     . "Editar permite alterar nome, e-mail, cargo, nível, status e senha inicial (em branco mantém a atual). Excluir pede confirmação. Clicar no nome abre os dados somente leitura.",
             ],
             'perfil' => [
